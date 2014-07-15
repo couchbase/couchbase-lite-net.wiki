@@ -1,4 +1,4 @@
-### Tracing/Logging
+## Overview
 
 The `Log` class methods take a `tag` value as the first parameter. This is generally the name of the class. Nearly every class has a `Tag` constant privately defined, making this easy. The remainder of the parameters will vary by the particular method intended, but generally consist of the string beginning with the either the name of the calling method, output some data, log a sending/receiving of a message by an object, or not state changes.
 
