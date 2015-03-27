@@ -1,0 +1,7 @@
+To build the unity project plugin files from source you must do the following:
+
+Build the Couchbase.Lite.Unity project, it will contain 8 DLLs that you can use to target the standalone player. 7 of these DLLs are platform independent, but SQLitePCL.raw is platform dependent due to its native bindings. The one you find in the Unity project output will be the desktop version, so in Unity you must set it to only be imported for standalone. The iOS and Android versions are located in the vendor folder of Couchbase.Lite.Net35 (under SQLitePCL). Set those up to be imported only for iOS and Android respectively.
+
+Furthermore, Windows doesn't come preinstalled with SQLite, so the native DLLs need to be deployed. The native sqlite3.dll files are also located in the above mentioned folder (sqlitex86 and sqlitex64 for x86/x64). Make sure those are imported in Unity only for their appropriate architecture.
+
+Things to note: You must build with the Unity .NET 2.0 API compatibility level (subset will not compile, and will throw typeinitializationexceptions and such). You can find this setting under the player settings of each player (it is a shared setting so if you change it once, it changes everywhere). You must also add this string to the AOT compilation options under the iOS player settings: nimt-trampolines=8096,ntrampolines=8096
