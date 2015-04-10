@@ -6,9 +6,9 @@ Furthermore, Windows doesn't come preinstalled with SQLite, so the native DLLs n
 
 Things to note: You must build with the Unity .NET 2.0 API compatibility level (subset will not compile, and will throw TypeInitializationExceptions and such). You can find this setting under the player settings of each player (it is a shared setting so if you change it once, it changes everywhere). You must also add this string to the AOT compilation options under the iOS player settings: nimt-trampolines=8096,ntrampolines=8096.  Furthermore, due to the way that Unity collapses its native plugins, this line is needed somewhere in your scripts to ensure that Windows can find the native sqlite3.dll files.
 
-#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-    SQLitePCL.SQLite3Provider.SetDllDirectory (Path.Combine(Application.dataPath, "Plugins"));
-#endif
+    #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        SQLitePCL.SQLite3Provider.SetDllDirectory (Path.Combine(Application.dataPath, "Plugins"));
+    #endif
 
 ソースからコンパイルするには以下の手順を行わなければなりません。
 
@@ -18,6 +18,6 @@ Couchbase.Lite.Unityというプロジェクトをビルドしたら、スタン
 
 注意点：互換性設定をUnity .NET 2.0にする必要があります（.NET 2.0 Subsetではコンパイルできません。TypeInitializationExceptionなどが発生します。）。それぞれのプレイヤーの設定でこの設定を変更することができます（共通設定なので、１つのプレイヤーで変えたら全部変わります）。そして、iOSプレイヤーの設定でAOT Compilation Optionsにこれを追加する必要もあります：nimt-trampolines=8096,ntrampolines=8096。なお、Unityのフォルダー構成のためにWindowsの場合はスクリプトのこの行が必要になってきます：
 
-#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-    SQLitePCL.SQLite3Provider.SetDllDirectory (Path.Combine(Application.dataPath, "Plugins"));
-#endif
+    #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        SQLitePCL.SQLite3Provider.SetDllDirectory (Path.Combine(Application.dataPath, "Plugins"));
+    #endif
