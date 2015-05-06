@@ -17,3 +17,7 @@ Due to the way the Unity3D runtime works, manager cannot automatically get a pat
 e.g. `var manager = new Manager(Application.persistentDataPath, ManagerOptions.Default)`.
 
 If you do not do this, it will work on desktop platforms but mobile will fail with an UnauthorizedAccessException.
+
+#Mono 4.x
+
+Couchbase Lite cannot compile under Mono 4.x yet, there seems to be an issue with MSBuild extensions.
