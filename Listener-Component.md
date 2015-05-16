@@ -44,3 +44,13 @@ listener.Start();
 ```
 
 This sets up the port for listening and handling incoming HTTP requests.  Valid API endpoints are identical to [Sync Gateway](http://developer.couchbase.com/mobile/develop/references/couchbase-lite/rest-api/index.html).  
+
+###Extensibility
+
+This component is designed with extensibility in mind.  These are the key classes and interfaces to use to support a different discovery or connection mechanism:
+
+- **CouchbaseLiteServiceListener** - This base class has a few convenience functions, as well as containing the `CouchbaseLiteRouter` instance that will process incoming requests.  Your subclass must handle incoming connections, and pass the method verbs and endpoints to the router.
+
+- **CouchbaseListenerContext** - This base class implements most of the logic for parsing url query parameters, etc, out of the request URL.  Your subclass is responsible for supplying the URL, headers, and other information about the request that came in from the service listener.
+
+- **ICouchbaseResponseWriter** - Your implementation is responsible for providing information about and performing writes to outgoing connections.  
