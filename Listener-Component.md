@@ -32,7 +32,7 @@ browser.ServiceRemoved += (sender, e) => {
 browser.Start();
 ```
 
-The callbacks will be fired when the browser detects a service being registered or unregistered.  The `e` in this example contains the information needed to connect to the remote listener.  In particular `e.Service.HostEntry` contains the IPAddress information and `e.Service.Port` contains the port to connect on.
+As above, the `null` indicates that the default register service (Bonjour) will be used.  The callbacks will be fired when the browser detects a service being registered or unregistered.  The `e` in this example contains the information needed to connect to the remote listener.  In particular `e.Service.HostEntry` contains the IPAddress information and `e.Service.Port` contains the port to connect on.
 
 ###Connection
 
