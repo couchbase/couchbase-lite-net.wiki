@@ -2,10 +2,45 @@ Using the Listener Component you can turn nearly any machine or device capable o
 
 ###Usage Notes
 
-By default, the listener uses Wireless Zeroconfig (Bonjour) to advertise and discover services.  This means that Windows must have Bonjour installed for this to work (if you have iTunes installed, then you already have it.  If not, you can install iTunes or [this](https://support.apple.com/kb/DL999?locale=en_US)).  On Linux, you must make use of the support files in the src/ListenerComponent/Couchbase.Lite.Listener.Shared/vendor/Apple folder of the repo (these are both open source components, compiled from [this source](http://opensource.apple.com/tarballs/mDNSResponder/mDNSResponder-567.tar.gz) on Debian 8).  libdns_sd.so must be in your shared library search path (the easiest way to do this is to copy it to /usr/lib) or the C# DLL bindings will fail.  After that, you must launch `start-stop-daemon --start --exec <path/to/mdnsd>` (or equivalent) as root so that the library has access to the network resources it needs.  
+By default, the listener uses Wireless Zeroconfig (Bonjour) to advertise and discover services.  This means that Windows must have Bonjour installed for this to work (if you have iTunes installed, then you already have it.  If not, you can install iTunes or [this](https://support.apple.com/kb/DL999?locale=en_US)).  On Linux, you must make use of the support files in the src/ListenerComponent/Couchbase.Lite.Listener.Shared/vendor/Apple folder of the repo (these are both open source components, compiled from [this source](http://opensource.apple.com/tarballs/mDNSResponder/mDNSResponder-567.tar.gz) on Debian 8).  lidmdnssd.so must be in your shared library search path (the easiest way to do this is to copy it to /usr/lib) or the C# DLL bindings will fail.  After that, you must launch `start-stop-daemon --start --exec <path/to/mdnsd>` (or equivalent) as root so that the library has access to the network resources it needs.  
 
 The above is unneeded if you do not need discovery (i.e. if your device/machine's IP is known and does not change).  
 
 ###Discovery
 
-If you do not need discovery you can skip this section too.  There are two classes for use in advertising and discovering Listeners:  `CouchbaseLiteServiceBroadcaster` and `CouchbaseLiteServiceBrowser`.  To advertise a service ...(To be continued)
+If you do not need discovery you can skip this section too.  There are two classes for use in advertising and discovering Listeners:  `CouchbaseLiteServiceBroadcaster` and `CouchbaseLiteServiceBrowser`.  To advertise a service, the former is used as in the following example
+
+```c#
+CouchbaseLiteServiceBroadcaster broadcaster = new CouchbaseLiteServiceBroadcaster(null, 59840);
+broadcaster.Name = "MyAwesomeService";
+broadcaster.Start();
+```
+
+The `null` here indicates that the default IServiceBrowser should be use to perform the actual work (i.e. Bonjour).  The second argument is the port that your listener is operating on (this will be send out in the advertisement).  
+
+To browse for services, use `CouchbaseLiteServiceBrowser` as follows:
+
+```c#
+CouchbaseLiteServiceBrowser browser = new CouchbaseLiteServiceBrowser(null);
+browser.ServiceResolved += (sender, e) => {
+    Log.D(TAG, "Discovered service: {0}", e.Service.Name);
+};
+
+browser.ServiceRemoved += (sender, e) => {
+    Log.D(TAG, "Service destroyed: {0}", e.Service.Name);
+};
+browser.Start();
+```
+
+The callbacks will be fired when the browser detects a service being registered or unregistered.  The `e` in this example contains the information needed to connect to the remote listener.  In particular `e.Service.HostEntry` contains the IPAddress information and `e.Service.Port` contains the port to connect on.
+
+###Connection
+
+Once you have the above information, you will be able to interact with the remote listener in a similar way to Sync Gateway.  On the listener side, the `CouchbaseLiteTcpListener` class is used:
+
+```c#
+CouchbaseLiteTcpListener listener = new CouchbaseLiteTcpListener(Manager.SharedInstance, 59840);
+listener.Start();
+```
+
+This sets up the port for listening and handling incoming HTTP requests.  Valid API endpoints are identical to [Sync Gateway](http://developer.couchbase.com/mobile/develop/references/couchbase-lite/rest-api/index.html).  
