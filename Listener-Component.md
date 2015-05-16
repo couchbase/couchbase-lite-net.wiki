@@ -49,8 +49,16 @@ This sets up the port for listening and handling incoming HTTP requests.  Valid 
 
 This component is designed with extensibility in mind.  These are the key classes and interfaces to use to support a different discovery or connection mechanism:
 
-- **CouchbaseLiteServiceListener** - This base class has a few convenience functions, as well as containing the `CouchbaseLiteRouter` instance that will process incoming requests.  Your subclass must handle incoming connections, and pass the method verbs and endpoints to the router.
+- **Connection**
 
-- **CouchbaseListenerContext** - This base class implements most of the logic for parsing url query parameters, etc, out of the request URL.  Your subclass is responsible for supplying the URL, headers, and other information about the request that came in from the service listener.
+    - `CouchbaseLiteServiceListener` - This base class has a few convenience functions, as well as containing the `CouchbaseLiteRouter` instance that will process incoming requests.  Your subclass must handle incoming connections, and pass the method verbs and endpoints to the router.
 
-- **ICouchbaseResponseWriter** - Your implementation is responsible for providing information about and performing writes to outgoing connections.  
+    - `CouchbaseListenerContext` - This base class implements most of the logic for parsing url query parameters, etc, out of the request URL.  Your subclass is responsible for supplying the URL, headers, and other information about the request that came in from the service listener.  This class is used by `CouchbaseLiteRouter`.
+
+    - `ICouchbaseResponseWriter` - Your implementation is responsible for providing information about and performing writes to outgoing connections.  
+
+- **Discovery**
+
+    - `IServiceBrowser` - Your implementation is responsible for querying for and tracking the connectivity status of advertised services
+
+    - `IRegisterService` - Your implementation is responsible for broadcasting the availability of a service in a way that is discoverable by IRegisterService
