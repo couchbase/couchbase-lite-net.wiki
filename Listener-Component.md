@@ -43,6 +43,8 @@ CouchbaseLiteTcpListener listener = new CouchbaseLiteTcpListener(Manager.SharedI
 listener.Start();
 ```
 
+See this in action [here](https://github.com/couchbase/couchbase-lite-net/blob/95dcffa511814e2b7499b019da8a1b9069fa8124/src/ListenerComponent/ListenerConsole/Program.cs)
+
 This sets up the port for listening and handling incoming HTTP requests.  Valid API endpoints are identical to [Sync Gateway](http://developer.couchbase.com/mobile/develop/references/couchbase-lite/rest-api/index.html).  
 
 ###Extensibility
