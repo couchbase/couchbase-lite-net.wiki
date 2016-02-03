@@ -18,3 +18,11 @@ As of October 2, 2015, El Capitan has forced mono to move their installation fro
 ln -s /usr/local/bin/mono /Applications/Xamarin\ Studio.app/Contents/MacOS/mono
 ln -s /usr/local/bin/xbuild /Applications/Xamarin\ Studio.app/Contents/MacOS/xbuild
 ```
+
+# sqlite3.dll not found on Windows
+
+This happens quite often on versions < 1.2.  If this happens to you be sure to check three things:
+
+1. Is the sqlite3.dll file being copied along with your assemblies to the x86 and x64 folder?
+2. Are the correct architectures in those folders?
+3. Is the [Visual Studio 2012](https://www.microsoft.com/en-us/download/details.aspx?id=30679) C++ runtime installed on your machine?  
