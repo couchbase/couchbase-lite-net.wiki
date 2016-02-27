@@ -1,13 +1,44 @@
 ## Overview
 
-The `Log` class methods take a `tag` value as the first parameter. This is generally the name of the class. Nearly every class has a `Tag` constant privately defined, making this easy. The remainder of the parameters will vary by the particular method intended, but generally consist of the string beginning with the either the name of the calling method, output some data, log a sending/receiving of a message by an object, or not state changes.
+Starting in Couchbase Lite .NET 1.3, logging will be more customizable.  Logs are now broken down into domains.  The verbosity of domains is customizable via the static `Log` class.  The existing public `Log` mechanisms will still exist for writing logs from outside the library, but they may be deprecated in the future.  Additionally, there is a log scrub sensitivity level to prevent sensitive data from leaking into the logs.  
 
-## Highlights
+## Log Output Levels
 
-* **Log.D**: High level application events. Filtering to just this level should result in compact and thorough understanding of how Couchbase Lite is behaving. For example: `Log.D(Tag, "Opening SQLite database connection.");`
+* **D (Debug)**: High level application events. Filtering to just this level should result in compact and thorough understanding of how Couchbase Lite is behaving.  These are not output in release builds.
 
-* **Log.E**: Errors. Generally speaking, you'll be passing in the exception object along with a message giving context. For example: `Log.E(Tag, "Stopped was unable to access blah.", ex);`
+* **E (Error)**: Generally speaking, when an exception is thrown that could potentially bring down the application it is logged at this level.  In most cases, this will mean either the environment the library is running in is very unusual (write access denied, bad SQLite build installed on the system, etc) or there is a bug in the library that deserves a bug report on GitHub.
 
-* **Log.W**: Warnings. Indicate conditions which do not meet general expectations of Couchbase Lite behavior. If there is a possibility that the user is not using Couchbase Lite correctly, suggest better alternatives in the message. Example: `Log.W(Tag, "Large document detected. Consider breaking nested collections/objects into their own documents.");`
+* **W (Warning)**: Indicate conditions which do not meet general expectations of Couchbase Lite behavior. If there is a possibility that the user is not using Couchbase Lite correctly, a better alternative could be suggested in the message.
 
-* **Log.V**: Verbose. For problems requiring more information to understand. Seldom enabled, but especially chatting logging calls are good candidates. These include log statements inside loops which iterate through more than a few items, output of configuration values, and SQL statements. Example: `Log.V(Tag, "SQLite Configuration variable: THREADSAFE=1");`
+* **I (Information)**: In general most logging will be done here.  This is just a normal entry for normal operation, or error states that are expected and handled.  
+
+* **V (Verbose)**: Verbose. For problems requiring more information to understand. Seldom enabled, but especially chatting logging calls are good candidates. These include log statements inside loops which iterate through more than a few items, output of configuration values, and SQL statements.
+
+## Log Domains
+
+A list of all available domains is available via the `Log` class as `Log.Domains`.  On any domain, you can set the logging level.  The three logging levels are Base, Verbose, and Debug.  The base log level outputs Info, Error, and Warning messages.  The Verbose log level outputs Info, Error, Warning, and Verbose. The Debug log level outputs all levels (however, in a release build, Debug level is stripped).
+
+You can specify an individual domain:
+
+`Log.Domains.Database.Level = Log.LogLevel.Verbose`
+
+You can also specify a group of domains:
+
+`Log.Domains.Group(Log.Domains.Database, Log.Domains.Query).Level = Log.LogLevel.Verbose`
+
+You can apply a level to all available loggers:
+
+`Log.Domains.All.Level = Log.LogLevel.Verbose`
+
+Or to all loggers *except* the given loggers:
+
+`Log.Domains.Except(Log.Domains.Database).Level = Log.LogLevel.Verbose`
+
+## Disable Logging
+
+If you want to disable logging for some reason, you can set `Log.Disabled` to `true`
+
+## Custom Loggers
+
+You can plug in your own output logic for Couchbase Lite logs using the `Log.SetLogger` API.  Implementations must conform to the `ILogger` interface.  Soon Couchbase Lite will provide adapters for Log4Net, NLog, and file writer.
+
