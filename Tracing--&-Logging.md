@@ -42,3 +42,24 @@ If you want to disable logging for some reason, you can set `Log.Disabled` to `t
 
 You can plug in your own output logic for Couchbase Lite logs using the `Log.SetLogger` API.  Implementations must conform to the `ILogger` interface.  Soon Couchbase Lite will provide adapters for Log4Net, NLog, and file writer.
 
+## External Configuration
+
+Still WIP, but there is now a facility for setting logging parameters via an app.config file *on Desktop platforms only* as in the following example:
+
+```xml
+<configuration>
+  <configSections>
+    <!-- The section name is important -->
+    <section name="couchbaselite" type="Couchbase.Lite.Configuration.CouchbaseConfigurationHandler, Couchbase.Lite" />
+  </configSections>
+  <couchbaselite> <!-- The same as the name above -->
+    <logging enabled="true"> <!-- default is true -->
+      <domains>
+        <!-- The key (e.g. Database, Query) is the domain -->
+        <Database verbosity="verbose" />
+        <!-- 'debug' is only valid for debug builds, will be the same as verbose in release -->
+        <Query verbosity="debug" /> 
+      </domains>
+    </logging>
+  </couchbaselite>
+```
