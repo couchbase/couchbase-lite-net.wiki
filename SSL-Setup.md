@@ -1,3 +1,5 @@
+**NOTE** This page is deprecated, and is irrelevant for all releases starting with 1.3 (and any unofficial builds after 1.2).
+
 Setting up SSL for use in .NET is not an easy task, especially among as many platforms as Couchbase Lite supports.  Here is a rundown of how to generate and use SSL keys / certificates for use with Couchbase Lite.
 
 #Key and Certificate Generation
