@@ -1,0 +1,9 @@
+This page is more of a reference for me, the maintainer, to think outloud about the way the library deals with unexpected situations.  So far I have come up with this:
+
+1. Whenever an exception is thrown by a library, it MUST be preceded by a log error statement stating the error condition, the resulting exception, as well as the action taken (in this case "throw CouchbaseLiteException").
+
+2. When an exception (other than CouchbaseLiteException) is caught by the library, but cannot be handled, it SHOULD throw a CouchbaseLiteException with the original exception as the inner exception and a message detailing what went wrong and how the inner exception is relevant.  It should also emit a log error statement immediately before throwing the new exception (also including the phase "throw CouchbaseLiteException" or similar, as well as printing the exception).
+
+3. When a CouchbaseLiteException is caught by the library and rethrown, the library MUST emit a log error statement immediately before rethrowing, with a message indicating that an exception is being rethrown (rather than a new one being created).  The exception itself should not be logged, as it will have been logged at the time it was thrown.
+
+4. When a CouchbaseLiteException is caught by the library and NOT rethrown, the library MUST emit a log statement indicate what action it is taking in regards to this exception (e.g. return null, continuing, etc) UNLESS the exception will not cause any adverse effects (e.g. IOException when closing a stream, ObjectDisposedException when disposing, etc).  The log statement MAY be either warning or info, depending on the severity of the effect.
