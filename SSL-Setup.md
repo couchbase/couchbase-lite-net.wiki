@@ -1,4 +1,4 @@
-**NOTE** This page is deprecated, and is irrelevant for all releases starting with 1.3 (and any unofficial builds after 1.2).
+**NOTE** This page is deprecated, and is irrelevant for all releases starting with 1.2.1 (and any unofficial builds after 1.2).
 
 Setting up SSL for use in .NET is not an easy task, especially among as many platforms as Couchbase Lite supports.  Here is a rundown of how to generate and use SSL keys / certificates for use with Couchbase Lite.
 
@@ -27,15 +27,3 @@ TODO
 2) Register the SSL certificate for use with your listener port.  First, you need to generate a GUID.  You can do this by running the `guidgen` command, selecting *Registry Format* and pressing the *Copy* button.  Make note of this somewhere.  Now run this command as Administrator:  `netsh http add sslcert ipport=0.0.0.0:<port> certhash=<Thumbprint> appid=<GUID>`.
 
 3) Add an allowed listening path to the OS.  Run `netsh http add urlacl url=http://*:<port>/ user=<DOMAIN>\<username>`.  DOMAIN is optional, but username should be the name of the user who will be running the listener process.
-
-## *Nix
-
-TODO
-
-## iOS 
-
-TODO
-
-## Android
-
-TODO
