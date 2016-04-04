@@ -1,6 +1,6 @@
 ## Overview
 
-Starting in Couchbase Lite .NET 1.3, logging will be more customizable.  Logs are now broken down into domains.  The verbosity of domains is customizable via the static `Log` class.  The existing public `Log` mechanisms will still exist for writing logs from outside the library, but they may be deprecated in the future.  Additionally, there is a log scrub sensitivity level to prevent sensitive data from leaking into the logs.  
+Starting in Couchbase Lite .NET 1.3, logging will be more customizable.  Logs are now broken down into domains.  The verbosity of domains is customizable via the static `Log` class.  The existing public `Log` mechanisms will still exist for writing logs from outside the library, but they may be deprecated in the future.  Additionally, there is a log scrub sensitivity level to prevent sensitive data from leaking into the logs.  The default logging setup will output everything to `Trace` so that any trace listeners can pick up the log messages and do as they wish with them (including redirect to console and/or file).
 
 ## Log Output Levels
 
@@ -40,7 +40,7 @@ If you want to disable logging for some reason, you can set `Log.Disabled` to `t
 
 ## Custom Loggers
 
-You can plug in your own output logic for Couchbase Lite logs using the `Log.SetLogger` API.  Implementations must conform to the `ILogger` interface.  Soon Couchbase Lite will provide adapters for Log4Net, NLog, and file writer.
+You can plug in your own output logic for Couchbase Lite logs using the `Log.SetLogger` API.  Implementations must conform to the `ILogger` interface.  Soon Couchbase Lite will provide adapters for Log4Net and NLog.
 
 ## External Configuration
 
