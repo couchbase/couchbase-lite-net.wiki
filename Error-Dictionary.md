@@ -1,5 +1,5 @@
-[Database Logic Errors](#database-logic-errors)
-[CSharp Specific Errors(#csharp-specific-errors)
+[Database Logic Errors](#database-logic-errors)<br>
+[CSharp Specific Errors](#csharp-specific-errors)
 
 ## Database Logic Errors
 
