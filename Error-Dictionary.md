@@ -3,7 +3,7 @@
 [CBL-CS0001](#cblcs0001)<br>
 [CBL-CS0002](#cblcs0002)
 
-<a href="cblcs0001"></a>
+<a name="cblcs0001"></a>
 **CBL-CS0001** - No implementation found for SQLite storage
 - This error can only occur when building from source.  Due to the way storage engines are handled in Couchbase Lite .NET, there must be at least one implementation registered for a given storage engine.  This error indicates that no such storage engine was registered for SQLite style databases.  Ensure that you have a project reference to either `storage.systemsqlite`, `storage.sqlcipher` or `storage.customsqlite` included in your application.  Note that on iOS, you must explicitly make a call to `Couchbase.Lite.Storage.SystemSQLite.Plugin.Register()` in addition to adding the reference to gain the default behavior, or it will be stripped out by the .NET compiler before it makes it into the iOS application.  Other platforms will attempt to load it through reflection.  
 
