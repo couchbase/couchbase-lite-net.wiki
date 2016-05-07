@@ -1,3 +1,14 @@
+[Database Logic Errors](#database-logic-errors)
+[CSharp Specific Errors(#csharp-specific-errors)
+
+## Database Logic Errors
+
+[CBL-DB0001](#cbldb0001)
+
+<a name="cbldb0001"></a>
+**CBL-DB0001** - Upgrades from ForestDB to SQLite are not supported
+- An existing ForestDB style database was opened with the SQLite storage engine specified in the options.  SQLite style databases may be upgraded to ForestDB, but not vice-versa.
+
 ## CSharp Specific Errors
 
 [CBL-CS0001](#cblcs0001)<br>
