@@ -6,7 +6,7 @@ LINQ support is on the way!  So far everything is on the `feature/linq` branch (
 * `Select`: Choose what gets emitted as part of the map
 * `Aggregate`: Specify how to reduce
 
-The others are incidental, and there is likely some bugs because implementing a LINQ provider is a gigantic challenge because of how abstract and loosely typed everything is.  However, things that affect a list such as `Skip`, `Take`, and `Reverse` will not make sense and thus will be ignored if an `Aggregate` is specified since it is designed to always output one value.
+The others are incidental, and there is likely some bugs because implementing a LINQ provider is a gigantic challenge because of how abstract and loosely typed everything is. 
 
 ## Mapping so far
 
@@ -22,7 +22,7 @@ These are the keywords I have explicitly looked for.  If I haven't explicitly im
 
 ## Details about implementation
 
-LINQ expressions are not run until they are enumerated, and thus every chain call creates an expression tree that must be evaluated upon enumeration.  This presents a unique problem for map reduce because there needs to be a deterministic way of getting the same map and reduce function and its persisted results for a given expression tree.  I have decided that at the core, map/reduce consists of three things: `Select`, `Where`, and possibly `Aggregate` if present.  So the view will be assigned a hash ID which will be the SHA1 of the source code of those functions, and it will be saved in the views table as `linq_<sha1>`.  This means that if you change the source code of any of those, the previous results will be considered invalid and a new view will be created.  Changing any of the other keywords (aside from the three mentioned) will not have this effect.
+LINQ expressions are not run until they are enumerated, and thus every chain call creates an expression tree that must be evaluated upon enumeration.  This presents a unique problem for map reduce because there needs to be a deterministic way of getting the same map and reduce function and its persisted results for a given expression tree.  I have decided that at the core, map/reduce consists of two things: `Select` and `Where`.  So the view will be assigned a hash ID which will be the SHA1 of the source code of those functions, and it will be saved in the views table as `linq_<sha1>`.  This means that if you change the source code of either of those, the previous results will be considered invalid and a new view will be created.  Changing any of the other keywords (aside from the two mentioned) will not have this effect.
 
 ## Example
 
