@@ -2,9 +2,9 @@
 
 LINQ support is on the way!  So far everything is on the `feature/linq` branch (unless I forget to update this page after I merge it) but here is a bit of a primer on what you can do.  Couchbase Lite uses map/reduce queries, and mapping and reducing goes well with the following keywords:
 
-`Where`: Choose which documents get mapped at all
-`Select`: Choose what gets emitted as part of the map
-`Aggregate`: Specify how to reduce
+* `Where`: Choose which documents get mapped at all
+* `Select`: Choose what gets emitted as part of the map
+* `Aggregate`: Specify how to reduce
 
 The others are incidental, and there is likely some bugs because implementing a LINQ provider is a gigantic challenge because of how abstract and loosely typed everything is.  However, things that affect a list such as `Skip`, `Take`, and `Reverse` will not make sense and thus will be ignored if an `Aggregate` is specified since it is designed to always output one value.
 
@@ -28,12 +28,22 @@ LINQ expressions are not run until they are enumerated, and thus every chain cal
 
 I create 10 documents `{"testName":"testDatabase","sequence":0}` ... `{"testName":"testDatabase","sequence":9}` and 1 "stray" document `{"foo":"bar"}`
 
-`database.AsQueryable().Select(x => x.Key)` will create an all documents query and return the "key" (which in the case of an all docs query is the document ID)
+```c#
+database.AsQueryable().Select(x => x.Key)
+
+from row in database.AsQueryable()
+            select row.Key
+```
+This will create an all documents query and return the "key" (which in the case of an all docs query is the document ID)
 
 ```c#
 database.AsQueryable()
     .Where(x => x.DocumentProperties.ContainsKey("testName"))
     .Select(x => x.SequenceNumber)
+
+from row in database.AsQueryable()
+            where row.DocumentProperties.ContainsKey("testName")
+            select row.SequenceNumber
 ```
 
 This will only take documents that have the property `testName` (and not the "stray") and output their sequence number.  The result will be 1, 2, 3, 4, 5, 6, 7, 8, 9, 10.  Tack on a `Reverse` (either after the `Where` or after the `Select`) and it will be 10, 9, 8, 7, 6, 5, 4, 3, 2, 1.
@@ -43,6 +53,11 @@ database.AsQueryable()
     .Where(x => x.DocumentProperties.ContainsKey("testName"))
     .OrderBy(x => x.DocumentId)
     .Select(x => x.SequenceNumber)
+
+from row in database.AsQueryable()
+            where row.DocumentProperties.ContainsKey("testName")
+            orderby x.DocumentId
+            select row.SequenceNumber
 ```
 
 This will sort the above query by document ID (not terribly useful, but possible).  The results will be different depending on what document ID the document gets assigned.  `OrderByDescending` will sort in reverse.  
@@ -53,6 +68,8 @@ database.AsQueryable()
     .Skip(5)
     .Take(2)
     .Select(x => x.SequenceNumber)
+
+// No query syntax equivalent
 ```
 
 As you can imagine, this will output 6, 7.  The position of the Skip and take doesn't matter since it won't be evaluated in strict order.
@@ -62,6 +79,8 @@ database.AsQueryable()
     .Where(x => x.DocumentProperties.ContainsKey("testName"))
     .Select(x => x.SequenceNumber)
     .Aggregate((x, y) => x + y)
+
+// No query syntax equivalent
 ```
 
 This will create a reduce function the will sum the sequence numbers.  The result of this is 55.
