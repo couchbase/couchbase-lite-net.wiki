@@ -1,6 +1,6 @@
 ## LINQ
 
-LINQ support is on the way!  So far everything is on the `feature/linq` branch (unless I forget to update this page after I merge it) but here is a bit of a primer on what you can do.  Couchbase Lite uses map/reduce queries, and mapping and reducing goes well with the following keywords:
+LINQ support is here!  Here is a bit of a primer on what you can do.  Couchbase Lite uses map/reduce queries, and mapping and reducing goes well with the following keywords:
 
 * `Where`: Choose which documents get mapped at all
 * `Select`: Choose what gets emitted as part of the map
