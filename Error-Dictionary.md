@@ -5,7 +5,8 @@
 ## Build Errors
 
 [CBL-BLD0001](#cblbld0001)<br>
-[CBL-BLD0002](#cblbld0002)
+[CBL-BLD0002](#cblbld0002)<br>
+[CBL-BLD0003](#cblbld0003)
 
 <a name="cblbld0001"></a>
 **CBL-BLD0001** - Tokenizer native library not present, full text search will not be available!
@@ -14,6 +15,10 @@
 <a name="cblbld0002"></a>
 **CBL-BLD0002** - CBForest-Interop native library not present, cannot build ForestDB storage engine!
 - The native support libraries for the ForestDB storage engine are not present.  They either need to be built or downloaded.  Relevant scripts are located in the root directory of the repo (`build-native` / `download-native`)
+
+<a name="cblbld0003"></a>
+**CBL-BLD0003** - CCustom SQLite native library not present, cannot build Custom SQLite storage engine!
+- The native support libraries for the Custom SQLite storage engine are not present.  They either need to be built or downloaded.  Relevant scripts are located in the root directory of the repo (`build-native` / `download-native`)
 
 ## Database Logic Errors
 
