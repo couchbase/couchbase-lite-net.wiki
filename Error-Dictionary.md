@@ -1,5 +1,19 @@
+[Build Errors](#build-errors)<br>
 [Database Logic Errors](#database-logic-errors)<br>
 [CSharp Specific Errors](#csharp-specific-errors)
+
+## Build Errors
+
+[CBL-BLD0001](#cblbld0001)<br>
+[CBL-BLD0002](#cblbld0002)
+
+<a name="cblbld0001"></a>
+**CBL-BLD0001** - Tokenizer native library not present, full text search will not be available!
+- The native support libraries for performing full text searching are not present.  They either need to be built or downloaded.  Relevant scripts are located in the root directory of the repo (`build-native` / `download-native`)
+
+<a name="cblbld0002"></a>
+**CBL-BLD0002** - CBForest-Interop native library not present, cannot build ForestDB storage engine!
+- The native support libraries for the ForestDB storage engine are not present.  They either need to be built or downloaded.  Relevant scripts are located in the root directory of the repo (`build-native` / `download-native`)
 
 ## Database Logic Errors
 
