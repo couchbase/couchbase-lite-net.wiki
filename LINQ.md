@@ -1,3 +1,5 @@
+### Note: For the 2.0 implementation onwards, see [this page](https://github.com/couchbase/couchbase-lite-net/wiki/LINQ-v2/)
+
 ## LINQ
 
 LINQ support is here!  Here is a bit of a primer on what you can do.  Couchbase Lite uses map/reduce queries, and mapping and reducing goes well with the following keywords:
