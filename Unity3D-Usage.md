@@ -1,3 +1,5 @@
+### Note: Unity3D is on hold while they upgrade their .NET runtime.  Starting with 2.0, .NET 3.5 support will be dropped and so Unity3D will not be supportable until they get upgraded to 4.6.  They are in the process of doing this and have a few preview builds available but nothing in the beta channel yet as of 2017/01/20.  
+
 To build the unity project plugin files from source you must do the following:
 
 Build the Couchbase.Lite.Unity project, it will contain several DLLs that you can use to target the standalone player. Most of these DLLs are platform independent, but SQLitePCL.raw is platform dependent due to its native bindings. The one you find in the Unity project output will be the desktop version, so in Unity you must set it to only be imported for standalone. The iOS and Android versions are located in the vendor folder of Couchbase.Lite.Net35 (under SQLitePCL). Set those up to be imported only for iOS and Android respectively.
