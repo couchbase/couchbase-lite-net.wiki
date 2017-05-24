@@ -40,7 +40,7 @@ If you want to disable logging for some reason, you can set `Log.Disabled` to `t
 
 ## Custom Loggers
 
-You can plug in your own output logic for Couchbase Lite logs using the `Log.SetLogger` API.  Implementations must conform to the `ILogger` interface.  Soon Couchbase Lite will provide adapters for Log4Net and NLog.
+You can plug in your own output logic for Couchbase Lite logs using the `Log.SetLogger` API.  Implementations must conform to the `ILogger` interface.
 
 ## External Configuration
 
