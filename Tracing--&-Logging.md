@@ -14,7 +14,7 @@ Starting in Couchbase Lite .NET 1.3, logging will be more customizable.  Logs ar
 
 * **V (Verbose)**: Verbose. For problems requiring more information to understand. Seldom enabled, but especially chatting logging calls are good candidates. These include log statements inside loops which iterate through more than a few items, output of configuration values, and SQL statements.
 
-## Log Domains
+## Log Domains (1.x only)
 
 A list of all available domains is available via the `Log` class as `Log.Domains`.  On any domain, you can set the logging level.  The three logging levels are Base, Verbose, and Debug.  The base log level outputs Info, Error, and Warning messages.  The Verbose log level outputs Info, Error, Warning, and Verbose. The Debug log level outputs all levels (however, in a release build, Debug level is stripped).
 
@@ -34,6 +34,10 @@ Or to all loggers *except* the given loggers:
 
 `Log.Domains.Except(Log.Domains.Database).Level = Log.LogLevel.Verbose`
 
+## Log Domains (2.x and beyond)
+
+This functionality is now done via domain flags on the `Database.SetLogLevel` method.
+
 ## Disable Logging
 
 If you want to disable logging for some reason, you can set `Log.Disabled` to `true`
@@ -42,7 +46,9 @@ If you want to disable logging for some reason, you can set `Log.Disabled` to `t
 
 You can plug in your own output logic for Couchbase Lite logs using the `Log.SetLogger` API.  Implementations must conform to the `ILogger` interface.
 
-## External Configuration
+**2.x**: The API is now `Log.AddLoggerProvider`.
+
+## External Configuration (1.x only)
 
 Still WIP, but there is now a facility for setting logging parameters via an app.config file *on Desktop platforms only* as in the following example:
 
