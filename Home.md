@@ -1,5 +1,1 @@
-### Developer Notes
-
-* Discussion group: https://groups.google.com/forum/#!forum/mobile-couchbase
-* Style Guides
-   * [Tracing & Logging](Tracing--&-Logging)
+Welcome to the Couchbase Lite .NET Wiki.  If you have a question, check out [https://forums.couchbase.com/c/mobile](our forums).  GitHub issues should be reserved for issues that need a specific fix only.  Aside from that, I have compiled a list of [https://github.com/couchbase/couchbase-lite-net/wiki/FAQ](frequently asked questions) that you might find useful and/or interesting.
