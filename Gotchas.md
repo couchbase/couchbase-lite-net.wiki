@@ -1,4 +1,6 @@
-#Listener on Windows
+**This page is deprecated, and not applicable (for the time being) to 2.x**
+
+# Listener on Windows
 
 You cannot create a CouchbaseLiteServiceListener on Windows without first authorizing the URL as an admin.  Run this command as an Administrator:
 
