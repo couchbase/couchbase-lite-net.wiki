@@ -11,10 +11,33 @@ IEnumerable<string> query = from s in names
 
 Will return a collection of strings.  The prerequisite here is that there is a data source capable of querying and returning strings.  Currently a Couchbase Lite database returns an arbitrary container class that has keys and values inside and so there needs to be support for a generic type of Document that knows what kind of class it is representing, or at least can be converted to one so that the end return result can be that type (i.e. model).
 
-Here are a list of things to consider when making the implementation:
+Here is a result of my experimentation, and what I expect the LINQ implementation to support initially.
 
-1. If the underlying data source has no schema or type, how can different types of data be differentiated for a query?  A "contains key" check for each key of the model?  Don't check, and simply reinterpret the data?
+# LINQ Function mapping
 
-2. What class should represent the "modeled" document type?  Should Document and MutableDocument be reused?  If so what will the effect of the get and set functions of IDictionary and IMutableDictionary have?
+| LINQ Method   | Support       |
+| ------------- | ------------- |
+| Aggregate     | Not Supported |
+| All           | Where: `where x.ArrayProperty.All(predicate)`  |
+| Ancestors     | Not Supported |
+| Any           | Where: `where x.ArrayProperty.Any(predicate)`  |
+| Append        | Not Supported |
+| AsEnumerable  | Not Supported (doesn't make sense) |
+| AsParallel    | Not Supported |
+| Aggregate     | Not Supported |
+| Average       | Select: `(select x.Number).Average()` |
+| Cast          | Not Supported |
+| Concat        | Not Supported |
+| Contains      | Where: `where x.StringOrArrayProperty.Contains(item)` |
+| CopyToDataTable | Not Supported |
+| Count         | Select / Where: `(select x).Count()` / `where x.ArrayProperty.Count() > 0` |
+| DefaultIfEmpty | Not Supported |
+| DescendentNodes | Not Supported |
+| Descendants   | Not Supported |
+| Distinct      | Select: `(select x.Number).Distinct()` |
+| ElementAt    | Select / Where: `select x.ArrayProperty.ElementAt(0)` / `where x.ArrayProperty.ElementAt(0) > 0`|
+| Elements     | Not Supported |
+| Except     | Not Supported |
+| First     | Select / Where: `select x.ArrayProperty.First()` / `(select x).First()` / `where x.ArrayProperty.First() == 0` |
 
-3. If a document has a model attached to it, what happens if that model is then altered before save?  
+TO BE CONTINUED
