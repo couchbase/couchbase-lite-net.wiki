@@ -6,7 +6,7 @@ This is an attempt to show versions of things that .NET is supposed to support. 
 | .NET Core Mac    | 2.0                     | 10.12              |
 | .NET Core Linux  | 2.0                     | n/a*               |
 | .NET Framework   | 4.6.1                   | 10 (any supported) |
-| UWP              | 6.0.1                   | 10.0.16299.0       |
+| UWP              | 6.0.1                   | 10.0.16299         |
 | Xamarin iOS      | 10.14                   | 9.0                |
 | Xamarin Android  | 8.0                     | 4.1 (API 16)       |
 
