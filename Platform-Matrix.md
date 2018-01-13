@@ -3,7 +3,7 @@ This is an attempt to show versions of things that .NET is supposed to support. 
 | .NET Runtime     | Minimum Runtime Version | Minimum OS version |
 | ---------------- | ----------------------- | ------------------ |
 | .NET Core Win    | 2.0                     | 10 (any supported) |
-| .NET Core Mac    | 2.0                     | 10.12              |
+| .NET Core Mac    | 2.0                     | 10.11              |
 | .NET Core Linux  | 2.0                     | n/a*               |
 | .NET Framework   | 4.6.1                   | 10 (any supported) |
 | UWP              | 6.0.1                   | 10.0.16299         |
