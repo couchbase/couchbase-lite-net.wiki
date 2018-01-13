@@ -9,3 +9,5 @@ This is an attempt to show versions of things that .NET is supposed to support. 
 | UWP              | 6.0.1                   | 10.0.16299.0       |
 | Xamarin iOS      | 10.14                   | 9.0                |
 | Xamarin Android  | 8.0                     | 4.1 (API 16)       |
+
+* There are many different variants of Linux, and we don't have the resources to test all of them.  They are tested on Ubuntu 16.04, but have been shown to work on CentOS, and in theory work on any distro supported by .NET Core.
