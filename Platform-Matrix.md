@@ -18,7 +18,10 @@ Comparing this to 1.x you can see we've traded some lower obsolete versions for 
 | ---------------- | ----------------------- | ------------------ |
 | .NET Framework   | 3.5                     | XP                 |
 | Mono Mac         | 5.2*                    | 10.9               |
+| Mono Linux       | 5.2*                    | n/a**              |
 | Xamarin iOS      | 8.0*                    | 8.0                |
 | Xamarin Android  | 4.6*                    | 2.3 (API 9)        |
 
 * These runtime versions are approximate.  Couchbase Lite 1.x is built using relatively new versions of all of these and an absolute minimum is unclear, and cannot actually be determined anymore due to lack of vendor support (i.e. Xamarin iOS 8 uses Xcode 6, etc).  So basically "any version" is an approximately good metric here.
+
+** See above note about Linux
