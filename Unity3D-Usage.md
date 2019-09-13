@@ -1,1 +1,0 @@
-### Note: Unity3D is on hold while they implement .NET Standard 2.0.  Their new 4.6. runtime is a step in the right direction, but still not enough since it falls short of .NET Standard 1.4, which Couchbase Lite targets.
